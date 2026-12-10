@@ -65,5 +65,6 @@
         "description": "API token with **Account Analytics Read** permission. [Create one here](https://dash.cloudflare.com/profile/api-tokens)."
       }
     }
-  }
+  },
+  "packageManager": "pnpm@12.18.0"
 }
