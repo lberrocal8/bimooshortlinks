@@ -9,10 +9,10 @@
 
 import { Hono } from 'hono';
 import { HTTPException } from 'hono/http-exception';
-import type { Env, User, Variables } from '../types';
+import type { ApiKeyContext, Env, User, Variables } from '../types';
 import { listCategories, countCategories, getCategoryById, createCategory, updateCategory, deleteCategory } from '../db/categories';
 import { getDomainById } from '../db/domains';
-import { authMiddleware } from '../middleware/auth';
+import { authMiddleware, authOrApiKeyMiddleware } from '../middleware/auth';
 import { validateJson } from '../middleware/validate';
 import { requirePermission } from '../middleware/authorization';
 import { filterCategoriesByAccess, canAccessDomain } from '../utils/permissions';
@@ -22,8 +22,17 @@ const categoriesRouter = new Hono<{ Bindings: Env; Variables: Variables }>();
 
 // Schemas imported from ../schemas
 
+// bimooshortlinks: listing and creating categories also accept an API key, so
+// integrations can resolve categories by name. A key restricted to some domains
+// only sees global categories plus those domains' categories, and can only create
+// categories inside its domains.
+function apiKeyDomainScope(c: any): string[] | null {
+  const apiKey = c.get?.('apiKey') as ApiKeyContext | undefined;
+  return apiKey?.domain_ids && apiKey.domain_ids.length > 0 ? apiKey.domain_ids : null;
+}
+
 // List categories
-categoriesRouter.get('/', authMiddleware, async (c) => {
+categoriesRouter.get('/', authOrApiKeyMiddleware, async (c) => {
   const domainId = c.req.query('domain_id');
   const limitParam = c.req.query('limit');
   const offsetParam = c.req.query('offset');
@@ -43,6 +52,10 @@ categoriesRouter.get('/', authMiddleware, async (c) => {
   // Use cached accessible_domain_ids from context (already fetched in authMiddleware)
   const accessibleDomainIds = (user as any).accessible_domain_ids;
   categories = await filterCategoriesByAccess(c.env, categories, user, accessibleDomainIds);
+  const keyScope = apiKeyDomainScope(c);
+  if (keyScope) {
+    categories = categories.filter((cat) => !cat.domain_id || keyScope.includes(cat.domain_id));
+  }
 
   // Apply pagination after filtering
   const totalCount = categories.length;
@@ -86,9 +99,14 @@ categoriesRouter.get('/:id', authMiddleware, async (c) => {
 // Note: Rate limiting intentionally removed for simplicity (internal/self-hosted use)
 // Production deployments should use Cloudflare's infrastructure-level rate limiting or add:
 // createRateLimit({ window: 60, max: 20, key: (c) => `category:create:${c.req.header('CF-Connecting-IP')}` })
-categoriesRouter.post('/', authMiddleware, requirePermission('manage_categories'), validateJson(createCategorySchema), async (c) => {
+categoriesRouter.post('/', authOrApiKeyMiddleware, requirePermission('manage_categories'), validateJson(createCategorySchema), async (c) => {
   const validated = c.req.valid('json');
   const user = c.get('user') as User;
+
+  const keyScope = apiKeyDomainScope(c);
+  if (keyScope && (!validated.domain_id || !keyScope.includes(validated.domain_id))) {
+    throw new HTTPException(403, { message: 'This API key can only create categories in its own domains.' });
+  }
 
   // Validate domain exists if domain_id is provided
   if (validated.domain_id) {
