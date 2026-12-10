@@ -1,4 +1,38 @@
-# OpenShort.link - The All-in-One Open Source Serverless URL Link Shortener. 100% on Cloudflare + 1 Click Install
+# bimooshortlinks
+
+A self-hosted, serverless link shortener for custom domains, running entirely on Cloudflare Workers (D1, KV, Analytics Engine).
+
+**This project is a modified version of [OpenShort.link](https://github.com/idhamsy/openshortlink)** by the OpenShort.link Contributors, licensed under the [GNU AGPL-3.0](LICENSE). It keeps the same license. The original README follows below, after the list of changes.
+
+## Changes from OpenShort.link
+
+Changes made in December 2026 (on top of OpenShort.link v0.11.0):
+
+- **Privacy fix: visitor IP hashing.** The original `hashIpAddress()` hex-encoded the first 8 characters of the IP, which could be decoded back to an IP prefix and miscounted unique visitors. It now stores a salted SHA-256 hash (new `IP_SALT` secret). Submitted upstream as a pull request.
+- **Analytics dataset fix.** `ANALYTICS_DATASET_NAME` is set in `wrangler.toml` so the dashboard reads analytics from the same dataset the Worker writes to.
+- **Dashboard UI.** Component styles modeled on shadcn/ui (buttons, inputs, table, badges, cards, dialogs), a *Title* column in the links table, and row actions grouped in a dropdown menu behind a "more" icon. See `src/views/dashboard/styles/app-ui.ts` and `src/views/dashboard/utils/row-actions.ts`.
+- **Config without account data in git.** The committed `wrangler.toml` is generic. `scripts/render-wrangler.mjs` builds `wrangler.deploy.toml` (git-ignored) from environment variables: D1/KV IDs and the custom domains.
+- **CI/CD.** Deployed with Cloudflare Workers Builds: every push to `main` runs the tests, applies D1 migrations and deploys. Development happens on `dev`.
+
+## Deploying this version
+
+1. Create the D1 database and KV namespace, and set the Worker secrets (`SETUP_TOKEN`, `IP_SALT`, `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`) as described in [DEPLOYMENT.md](DEPLOYMENT.md).
+2. In Cloudflare, connect the Worker to this repository (**Settings → Build**) with production branch `main`, and add these build variables:
+
+   | Variable | Example |
+   |---|---|
+   | `D1_DATABASE_ID` | `xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx` |
+   | `KV_NAMESPACE_ID` | 32 hex characters |
+   | `KV_PREVIEW_ID` | optional, defaults to `KV_NAMESPACE_ID` |
+   | `ROUTES` | `go.example.com,go.example.es` |
+
+3. Build command: `pnpm run ci:build` · Deploy command: `pnpm run ci:deploy` · Non-production branch builds: off (previews would share the production D1 and KV).
+
+To check the rendered config locally: `cp .env.deploy.example .env.deploy`, fill it in, and run `pnpm run config:check`.
+
+---
+
+# Original README: OpenShort.link - The All-in-One Open Source Serverless URL Link Shortener. 100% on Cloudflare + 1 Click Install
 
 <div align="center">
 

@@ -86,7 +86,9 @@ describe('dashboard pixel tracking UI (rendered)', () => {
     const found = [...html.matchAll(re)].map((m) => ({ action: m[2], cls: m[1] }));
     // links, pixels, tags, categories, users, API-key revoke + delete
     expect(found.length).toBeGreaterThanOrEqual(7);
-    expect(found.filter((b) => !b.cls.split(' ').includes('btn-danger'))).toEqual([]);
+    // bimooshortlinks: the links table uses a dropdown menu; its delete item is red via hb-menu-item-destructive.
+    const isRed = (cls: string) => cls.split(' ').some((c) => c === 'btn-danger' || c === 'hb-menu-item-destructive');
+    expect(found.filter((b) => !isRed(b.cls))).toEqual([]);
   });
 
   it('every inline script still parses', () => {

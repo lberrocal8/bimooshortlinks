@@ -21,6 +21,10 @@ dist/
 .env.*.local
 .dev.vars
 
+# bimooshortlinks: account-specific deploy config (see scripts/render-wrangler.mjs)
+.env.deploy
+wrangler.deploy.toml
+
 # IDE
 .vscode/
 .idea/

@@ -9,3 +9,7 @@
 // Bump this whenever styles/*.ts or utils/*.ts served by src/api/static.ts change,
 // otherwise browsers keep the old CSS/JS. v5: .stat-skipped (import summary); v4: .btn-danger + checkbox-label flex (#6, #7).
 export const ASSET_VERSION = 'v5';
+
+// bimooshortlinks customization assets (app-ui.css, row-actions.js).
+// Bump when those files change: they are served with a 1-year immutable cache.
+export const HB_ASSET_VERSION = 'hb2';

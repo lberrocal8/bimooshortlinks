@@ -12,6 +12,8 @@ import { componentsCss } from '../views/dashboard/styles/components';
 import { apiClientJs } from '../views/dashboard/utils/api-client';
 import { toastJs } from '../views/dashboard/utils/toast';
 import { paginationJs } from '../views/dashboard/utils/pagination';
+import { appUiCss } from '../views/dashboard/styles/app-ui';
+import { rowActionsJs } from '../views/dashboard/utils/row-actions';
 
 const app = new Hono();
 
@@ -51,6 +53,19 @@ app.get('/utils/pagination.js', (c) => {
     c.header('Content-Type', 'application/javascript');
     c.header('Cache-Control', 'public, max-age=31536000, immutable');
     return c.body(paginationJs);
+});
+
+// bimooshortlinks customization
+app.get('/app-ui.css', (c) => {
+    c.header('Content-Type', 'text/css');
+    c.header('Cache-Control', 'public, max-age=31536000, immutable');
+    return c.body(appUiCss);
+});
+
+app.get('/utils/row-actions.js', (c) => {
+    c.header('Content-Type', 'application/javascript');
+    c.header('Cache-Control', 'public, max-age=31536000, immutable');
+    return c.body(rowActionsJs);
 });
 
 export const staticRouter = app;

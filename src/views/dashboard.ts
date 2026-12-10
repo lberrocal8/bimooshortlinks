@@ -6,7 +6,7 @@
  */
 
 import { html } from '../utils/html';
-import { ASSET_VERSION } from '../utils/constants';
+import { ASSET_VERSION, HB_ASSET_VERSION } from '../utils/constants';
 import { LOGO_DATA_URI } from '../utils/logo';
 import { PIXEL_RULES_CLIENT } from '../utils/pixelIds';
 
@@ -26,9 +26,11 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
   <link rel="stylesheet" href="/dashboard/static/base.css?v=${ASSET_VERSION}">
   <link rel="stylesheet" href="/dashboard/static/dark-mode.css?v=${ASSET_VERSION}">
   <link rel="stylesheet" href="/dashboard/static/components.css?v=${ASSET_VERSION}">
+  <link rel="stylesheet" href="/dashboard/static/app-ui.css?v=${HB_ASSET_VERSION}">
   <script src="/dashboard/static/utils/api-client.js?v=${ASSET_VERSION}"></script>
   <script src="/dashboard/static/utils/toast.js?v=${ASSET_VERSION}"></script>
   <script src="/dashboard/static/utils/pagination.js?v=${ASSET_VERSION}"></script>
+  <script src="/dashboard/static/utils/row-actions.js?v=${HB_ASSET_VERSION}"></script>
 </head>
 <body>
   <div id="app">
@@ -137,17 +139,18 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
               <table id="links-table" class="data-table">
                 <thead>
                   <tr>
+                    <th style="width: 160px;">Title</th>
                     <th class="resizable-column" data-column="shortUrl" style="width: var(--col-short-url-width, 300px); position: relative; min-width: 150px; max-width: 600px;">Short URL<div class="resize-handle" data-column="shortUrl"></div></th>
                     <th class="resizable-column" data-column="destination" style="width: var(--col-destination-width, 400px); position: relative; min-width: 200px; max-width: 800px;">Destination<div class="resize-handle" data-column="destination"></div></th>
-                    <th style="width: 80px;">Clicks</th>
+                    <th style="width: 64px;">Clicks</th>
                     <th style="width: 100px;">Status</th>
-                    <th style="width: 150px;">Category</th>
-                    <th style="width: 120px;">Created</th>
-                    <th style="width: 280px;">Actions</th>
+                    <th style="width: 130px;">Category</th>
+                    <th style="width: 100px;">Created</th>
+                    <th style="width: 56px;"><span class="hb-sr-only">Actions</span></th>
                   </tr>
                 </thead>
                 <tbody id="links-tbody">
-                  <tr><td colspan="7">Loading...</td></tr>
+                  <tr><td colspan="8">Loading...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1829,7 +1832,7 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
 
     async function loadLinks(page = null, perPage = null) {
       try {
-        showTableLoading('links-tbody');
+        showTableLoading('links-tbody', 8);
         
         // Update pagination state
         if (page !== null) paginationState.links.page = page;
@@ -1869,14 +1872,15 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
         if (!tbody) return;
         
         if (links.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="7">No links found</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8">No links found</td></tr>';
         } else {
           tbody.innerHTML = links.map(link => {
-            const category = link.category ? '<span class="category-badge" style="background: var(--info-bg); color: var(--info-text); padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.75rem;">' + escapeHtml(link.category.name) + '</span>' : '';
-            const titleOrUrl = link.title || link.destination_url;
-            const truncatedTitle = titleOrUrl.substring(0, 50) + (titleOrUrl.length > 50 ? '...' : '');
+            const category = link.category ? '<span class="category-badge hb-badge">' + escapeHtml(link.category.name) + '</span>' : '';
             const linkIdEscaped = escapeAttr(link.id);
-            const categoryDisplay = category || '<span style="color: var(--secondary-color);">No category</span>';
+            const categoryDisplay = category || '<span class="hb-muted">No category</span>';
+            const titleCell = link.title
+              ? '<span class="hb-cell-title" title="' + escapeAttr(link.title) + '">' + escapeHtml(link.title) + '</span>'
+              : '<span class="hb-muted">—</span>';
             
             // Extract route from metadata; fall back to the domain's routing_path
             // so legacy/API-created links without a stored route still display
@@ -1894,25 +1898,39 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
 
             // Construct short URL
             const shortUrl = constructShortUrl(link.domain_name, link.slug, route);
+
+            // bimooshortlinks: row actions in a dropdown behind a MoreHorizontal icon
+            // (open/close/position handled by /dashboard/static/utils/row-actions.js).
+            const actionsMenu =
+              '<div class="hb-row-menu">' +
+                '<button type="button" class="hb-icon-btn" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false" title="Actions">' +
+                  '<span class="hb-sr-only">Show actions</span>' + HB_ICONS.more +
+                '</button>' +
+                '<div class="hb-menu" role="menu" data-row-menu hidden>' +
+                  '<div class="hb-menu-label">Actions</div>' +
+                  '<button type="button" role="menuitem" class="hb-menu-item" data-action="edit" data-link-id="' + linkIdEscaped + '">' + HB_ICONS.edit + 'Edit</button>' +
+                  '<button type="button" role="menuitem" class="hb-menu-item" data-action="copy" data-url="' + escapeAttr(shortUrl) + '">' + HB_ICONS.copy + 'Copy short URL</button>' +
+                  '<button type="button" role="menuitem" class="hb-menu-item" data-action="qr" data-link-id="' + linkIdEscaped + '" data-domain="' + escapeAttr(link.domain_name || '') + '" data-slug="' + escapeAttr(link.slug || '') + '" data-route="' + escapeAttr(route) + '">' + HB_ICONS.qr + 'QR code</button>' +
+                  '<button type="button" role="menuitem" class="hb-menu-item" data-action="analytics" data-link-id="' + linkIdEscaped + '">' + HB_ICONS.analytics + 'Analytics</button>' +
+                  '<div class="hb-menu-separator" role="separator"></div>' +
+                  '<button type="button" role="menuitem" class="hb-menu-item hb-menu-item-destructive" data-action="delete" data-link-id="' + linkIdEscaped + '">' + HB_ICONS.trash + 'Delete</button>' +
+                '</div>' +
+              '</div>';
             
             return '<tr>' +
+              '<td class="hb-cell-truncate" style="max-width: 160px;">' + titleCell + '</td>' +
               '<td style="width: var(--col-short-url-width, 300px); max-width: var(--col-short-url-width, 300px);">' +
-                '<div style="display: flex; align-items: center; gap: 0.5rem;">' +
-                  '<a href="' + escapeAttr(shortUrl) + '" target="_blank" rel="noopener" style="color: var(--primary-color); text-decoration: none; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;" title="' + escapeAttr(shortUrl) + '">' + escapeHtml(shortUrl) + '</a>' +
-                  '<button class="copy-url-btn" data-url="' + escapeAttr(shortUrl) + '" style="background: var(--primary-color); color: white; border: none; cursor: pointer; padding: 0.25rem 0.5rem; font-size: 0.75rem; border-radius: 4px; white-space: nowrap; transition: opacity 0.2s; flex-shrink: 0;" title="Copy to clipboard">Copy</button>' +
+                '<div class="hb-short-url">' +
+                  '<a href="' + escapeAttr(shortUrl) + '" target="_blank" rel="noopener" class="hb-short-url-link" title="' + escapeAttr(shortUrl) + '">' + escapeHtml(shortUrl) + '</a>' +
+                  '<button type="button" class="copy-url-btn hb-icon-btn hb-icon-btn-sm" data-url="' + escapeAttr(shortUrl) + '" title="Copy to clipboard"><span class="hb-sr-only">Copy</span>' + HB_ICONS.copy + '</button>' +
                 '</div>' +
               '</td>' +
-              '<td style="width: var(--col-destination-width, 400px); max-width: var(--col-destination-width, 400px);"><a href="' + escapeAttr(link.destination_url) + '" target="_blank" style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="' + escapeAttr(link.destination_url) + '">' + escapeHtml(link.destination_url) + '</a></td>' +
+              '<td style="width: var(--col-destination-width, 400px); max-width: var(--col-destination-width, 400px);"><a href="' + escapeAttr(link.destination_url) + '" target="_blank" rel="noopener" class="hb-link-muted" title="' + escapeAttr(link.destination_url) + '">' + escapeHtml(link.destination_url) + '</a></td>' +
               '<td>' + (link.click_count || 0) + '</td>' +
               '<td><span class="status-badge status-' + escapeHtml(link.status) + '">' + escapeHtml(link.status) + '</span></td>' +
               '<td>' + categoryDisplay + '</td>' +
               '<td>' + new Date(link.created_at).toLocaleDateString() + '</td>' +
-              '<td>' +
-                '\u003cbutton class=\"btn btn-sm\" data-action=\"edit\" data-link-id=\"' + linkIdEscaped + '\" style=\"margin-right: 0.5rem;\"\u003eEdit\u003c/button\u003e' +
-                '\u003cbutton class=\"btn btn-sm btn-secondary\" data-action=\"qr\" data-link-id=\"' + linkIdEscaped + '\" data-domain=\"' + escapeAttr(link.domain_name || '') + '\" data-slug=\"' + escapeAttr(link.slug || '') + '\" data-route=\"' + escapeAttr(route) + '\" style=\"margin-right: 0.5rem;\"\u003e📱 QR\u003c/button\u003e' +
-                '\u003cbutton class=\"btn btn-sm btn-secondary\" data-action=\"analytics\" data-link-id=\"' + linkIdEscaped + '\" style=\"margin-right: 0.5rem;\"\u003e📊 Analytics\u003c/button\u003e' +
-                '\u003cbutton class=\"btn btn-sm btn-danger\" data-action=\"delete\" data-link-id=\"' + linkIdEscaped + '\"\u003eDelete\u003c/button\u003e' +
-              '</td>' +
+              '<td class="hb-cell-actions">' + actionsMenu + '</td>' +
             '</tr>';
           }).join('');
           
@@ -1965,7 +1983,7 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
             errorMessage = 'Network error. Please check your connection.';
           }
           
-          tbody.innerHTML = '<tr><td colspan="7">' + errorMessage + '</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8">' + errorMessage + '</td></tr>';
         }
         showToast('Failed to load links: ' + (errorStr || 'Unknown error'), 'error');
       } finally {
@@ -1975,7 +1993,8 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
     
     // Event delegation handler for link management buttons (CSP-compliant)
     function handleLinkButtonClick(e) {
-      const target = e.target;
+      // closest(): menu items contain an icon, so e.target may be the <svg>
+      const target = e.target && e.target.closest ? e.target.closest('[data-action]') : null;
       if (!target || !target.dataset) return;
       
       const action = target.dataset.action;
@@ -1988,6 +2007,8 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
       
       if (action === 'edit' && linkId) {
         editLink(linkId);
+      } else if (action === 'copy' && target.dataset.url) {
+        copyShortUrl(target.dataset.url, null);
       } else if (action === 'delete' && linkId) {
         deleteLink(linkId);
       } else if (action === 'qr') {
@@ -1999,31 +2020,35 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
     
     // Handler for short URL copy button clicks
     function handleShortUrlClick(e) {
-      const target = e.target;
-      if (target && target.classList.contains('copy-url-btn')) {
-        e.preventDefault();
-        const url = target.dataset.url;
-        if (url && navigator.clipboard) {
-          navigator.clipboard.writeText(url)
-            .then(() => {
-              showToast('Short URL copied to clipboard!', 'success');
-              // Visual feedback: change button text temporarily
-              const originalText = target.textContent;
-              target.textContent = 'Copied!';
-              target.style.background = '#28a745';
-              setTimeout(() => {
-                target.textContent = originalText;
-                target.style.background = 'var(--primary-color)';
-              }, 1500);
-            })
-            .catch((err) => {
-              console.error('Failed to copy:', err);
-              showToast('Failed to copy URL', 'error');
-            });
-        } else {
-          showToast('Copy not supported', 'error');
-        }
+      const target = e.target && e.target.closest ? e.target.closest('.copy-url-btn') : null;
+      if (!target) return;
+      e.preventDefault();
+      copyShortUrl(target.dataset.url, target);
+    }
+
+    // Copy a short URL; when a button is given, show a check icon briefly.
+    function copyShortUrl(url, button) {
+      if (!url || !navigator.clipboard) {
+        showToast('Copy not supported', 'error');
+        return;
       }
+      navigator.clipboard.writeText(url)
+        .then(() => {
+          showToast('Short URL copied to clipboard!', 'success');
+          if (button) {
+            const original = button.innerHTML;
+            button.innerHTML = '<span class="hb-sr-only">Copied</span>' + HB_ICONS.check;
+            button.classList.add('hb-icon-btn-success');
+            setTimeout(() => {
+              button.innerHTML = original;
+              button.classList.remove('hb-icon-btn-success');
+            }, 1500);
+          }
+        })
+        .catch((err) => {
+          console.error('Failed to copy:', err);
+          showToast('Failed to copy URL', 'error');
+        });
     }
     
     function goToLinksPage(page) {
