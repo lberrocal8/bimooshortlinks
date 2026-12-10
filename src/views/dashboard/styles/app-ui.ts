@@ -208,12 +208,18 @@ select.search-input, select.filter-select, .per-page-select, .domain-selector, .
 .main-content { padding-top: 1.5rem; }
 .hb-page-heading {
   display: flex; align-items: flex-end; justify-content: space-between;
-  gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
 }
 .hb-page-heading-text { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
 .hb-page-heading h1 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }
 .hb-page-description { margin: 0; font-size: 0.9375rem; color: var(--secondary-color); }
-.hb-page-actions { display: flex; align-items: center; gap: 0.5rem; }
+/* Dashboard toolbar: search inputs on the left, Actions + Create Link on the right */
+.hb-toolbar { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+@media (max-width: 900px) { .hb-toolbar { flex-wrap: wrap; } }
+.hb-toolbar .search-input { flex: 0 1 280px; min-width: 160px; }
+.hb-toolbar .searchable-dropdown { flex: 0 1 180px; min-width: 130px; }
+.hb-toolbar .hb-page-actions { flex-shrink: 0; }
+.hb-page-actions { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; }
 .hb-page-actions .hb-row-menu > .btn .hb-icon { width: 14px; height: 14px; opacity: 0.7; }
 .hb-page-actions .hb-row-menu > .btn[aria-expanded="true"] { background: var(--hover-bg); }
 .hb-menu-label { color: var(--secondary-color); font-size: 0.75rem; font-weight: 600; padding: 0.375rem 0.5rem 0.25rem; }

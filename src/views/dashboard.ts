@@ -99,27 +99,10 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
               <h1>Dashboard</h1>
               <p class="hb-page-description">Link Management</p>
             </div>
-            <div class="hb-page-actions">
-              <div class="hb-row-menu">
-                <button type="button" class="btn btn-secondary" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false">
-                  Actions ${HB_ICONS.chevronDown}
-                </button>
-                <div class="hb-menu" role="menu" data-row-menu hidden>
-                  <div class="hb-menu-label">Data</div>
-                  <button type="button" role="menuitem" class="hb-menu-item" id="import-links-btn">${HB_ICONS.upload}Import CSV</button>
-                  <button type="button" role="menuitem" class="hb-menu-item" id="export-links-btn">${HB_ICONS.download}Export CSV</button>
-                  <div class="hb-menu-separator" role="separator"></div>
-                  <div class="hb-menu-label">Organize</div>
-                  <button type="button" role="menuitem" class="hb-menu-item" id="manage-tags-btn">${HB_ICONS.tag}Manage Tags</button>
-                  <button type="button" role="menuitem" class="hb-menu-item" id="manage-categories-btn">${HB_ICONS.folder}Manage Categories</button>
-                </div>
-              </div>
-              <button id="create-link-btn" class="btn btn-primary">Create Link</button>
-            </div>
           </div>
 
           <div>
-            <div class="filters">
+            <div class="filters hb-toolbar">
               <input type="text" id="search-input" placeholder="Search links..." class="search-input">
               <div class="searchable-dropdown" style="position: relative;">
                 <input type="text" id="tag-filter-search" class="filter-select" placeholder="Search tags..." autocomplete="off" style="width: 100%;">
@@ -134,6 +117,23 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
                   <div class="dropdown-item" data-value="" style="padding: 0.5rem; cursor: pointer; border-bottom: 1px solid var(--border-color);">All Categories</div>
                 </div>
                 <input type="hidden" id="category-filter" value="">
+              </div>
+              <div class="hb-page-actions">
+                <div class="hb-row-menu">
+                  <button type="button" class="btn btn-secondary" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false">
+                    Actions ${HB_ICONS.chevronDown}
+                  </button>
+                  <div class="hb-menu" role="menu" data-row-menu hidden>
+                    <div class="hb-menu-label">Data</div>
+                    <button type="button" role="menuitem" class="hb-menu-item" id="import-links-btn">${HB_ICONS.upload}Import CSV</button>
+                    <button type="button" role="menuitem" class="hb-menu-item" id="export-links-btn">${HB_ICONS.download}Export CSV</button>
+                    <div class="hb-menu-separator" role="separator"></div>
+                    <div class="hb-menu-label">Organize</div>
+                    <button type="button" role="menuitem" class="hb-menu-item" id="manage-tags-btn">${HB_ICONS.tag}Manage Tags</button>
+                    <button type="button" role="menuitem" class="hb-menu-item" id="manage-categories-btn">${HB_ICONS.folder}Manage Categories</button>
+                  </div>
+                </div>
+                <button id="create-link-btn" class="btn btn-primary">Create Link</button>
               </div>
             </div>
             <div class="pagination-controls-top">
