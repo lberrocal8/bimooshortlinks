@@ -35,6 +35,7 @@ import { apiKeysRouter } from './api/apiKeys';
 import { settingsRouter } from './api/settings';
 import { importRouter } from './api/import';
 import { staticRouter } from './api/static';
+import { APPLE_TOUCH_ICON_BASE64, BRAND_NAME, BRAND_REPO_URL, FAVICON_ICO_BASE64, FAVICON_LINKS, FAVICON_SVG, UPSTREAM_NAME, UPSTREAM_URL } from './utils/brand';
 // Dynamic imports only for large dashboard/auth views (reduces bundle size)
 
 const app = new Hono<{ Bindings: Env; Variables: Variables }>();
@@ -324,6 +325,17 @@ app.route('/api/v1/settings', settingsRouter);
 // LINK REDIRECT HANDLER - Catch-all for short link redirects
 // ============================================================================
 
+// bimooshortlinks: favicons (assets/ -> src/utils/brand.ts). Registered before the
+// catch-all redirect handler; these names are also reserved slugs.
+const base64ToBytes = (b64: string) => Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0));
+const FAVICON_ICO_BYTES = base64ToBytes(FAVICON_ICO_BASE64);
+const APPLE_TOUCH_ICON_BYTES = base64ToBytes(APPLE_TOUCH_ICON_BASE64);
+const iconHeaders = (type: string) => ({ 'Content-Type': type, 'Cache-Control': 'public, max-age=86400' });
+app.get('/favicon.ico', () => new Response(FAVICON_ICO_BYTES, { headers: iconHeaders('image/x-icon') }));
+app.get('/favicon.svg', () => new Response(FAVICON_SVG, { headers: iconHeaders('image/svg+xml') }));
+app.get('/apple-touch-icon.png', () => new Response(APPLE_TOUCH_ICON_BYTES, { headers: iconHeaders('image/png') }));
+app.get('/apple-touch-icon-precomposed.png', () => new Response(APPLE_TOUCH_ICON_BYTES, { headers: iconHeaders('image/png') }));
+
 app.get('*', async (c) => {
   const url = new URL(c.req.url);
   const domain = url.hostname;
@@ -441,10 +453,11 @@ function renderBrandedRootPage(domainName: string): string {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${safeDomain}</title>
+  ${FAVICON_LINKS}
   <style>
     body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); color: #fff; }
+      background: linear-gradient(135deg, #2e1065 0%, #6d28d9 100%); color: #fff; }
     .card { text-align: center; padding: 2.5rem; max-width: 480px; }
     h1 { font-size: 2rem; margin: 0 0 0.5rem; }
     p { opacity: 0.85; line-height: 1.6; margin: 0.5rem 0; }
@@ -456,9 +469,9 @@ function renderBrandedRootPage(domainName: string): string {
 <body>
   <div class="card">
     <h1>🔗 ${safeDomain}</h1>
-    <p>This is a URL shortener powered by <span class="domain">OpenShort.link</span>.</p>
+    <p>This is a URL shortener powered by <span class="domain">${BRAND_NAME}</span>.</p>
     <p>Short links on this domain redirect to their destinations. There's nothing to see here.</p>
-    <div class="footer">Powered by <a href="https://openshort.link" rel="noopener noreferrer">OpenShort.link</a></div>
+    <div class="footer"><a href="${BRAND_REPO_URL}" rel="noopener noreferrer">${BRAND_NAME}</a> · based on <a href="${UPSTREAM_URL}" rel="noopener noreferrer">${UPSTREAM_NAME}</a></div>
   </div>
 </body>
 </html>`;

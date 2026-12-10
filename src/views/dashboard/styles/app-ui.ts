@@ -14,6 +14,71 @@
  */
 
 export const appUiCss = `/* ===== bimooshortlinks UI (shadcn-style components) ===== */
+
+/* ---------- Brand theme: colors from assets/logo.svg ----------
+   violet #6d28d9 / #a78bfa / #c4b5fd + zinc neutrals (#18181b, #71717a, #fafafa, #a1a1aa).
+   Overrides the color variables of base.css and dark-mode.css. */
+:root {
+  --bg-color: #fafafa;
+  --text-color: #27272a;
+  --card-bg: #ffffff;
+  --border-color: #e4e4e7;
+  --sidebar-bg: #18181b;
+  --navbar-bg: #ffffff;
+  --primary-color: #6d28d9;
+  --primary-foreground: #ffffff;
+  --primary-soft: rgb(109 40 217 / 0.10);
+  --secondary-color: #71717a;
+  --hover-bg: #f4f4f5;
+  --input-bg: #ffffff;
+  --input-border: #d4d4d8;
+  --modal-bg: #ffffff;
+  --table-header-bg: #fafafa;
+  --table-row-hover: #fafafa;
+  --sidebar-text: #e4e4e7;
+  --sidebar-hover: #27272a;
+  --sidebar-active: #6d28d9;
+}
+.dark-mode {
+  --bg-color: #09090b;
+  --text-color: #fafafa;
+  --card-bg: #18181b;
+  --border-color: #27272a;
+  --sidebar-bg: #0f0f12;
+  --navbar-bg: #18181b;
+  --primary-color: #a78bfa;
+  --primary-foreground: #1e1033;
+  --primary-soft: rgb(167 139 250 / 0.14);
+  --secondary-color: #a1a1aa;
+  --hover-bg: #27272a;
+  --input-bg: #09090b;
+  --input-border: #3f3f46;
+  --modal-bg: #18181b;
+  --table-header-bg: #18181b;
+  --table-row-hover: #27272a;
+  --sidebar-text: #d4d4d8;
+  --sidebar-hover: #27272a;
+  --sidebar-active: #7c3aed;
+}
+
+/* Logo (inline SVG from src/utils/brand.ts): same colors as assets/logo.svg */
+.bm-logo { display: block; height: 34px; width: auto; }
+.bm-logo .bm-l1 { stroke: #a78bfa; }
+.bm-logo .bm-l2 { stroke: #6d28d9; }
+.bm-logo .bm-ink { fill: #18181b; }
+.bm-logo .bm-mut { fill: #71717a; }
+.dark-mode .bm-logo .bm-l1 { stroke: #6d28d9; }
+.dark-mode .bm-logo .bm-l2 { stroke: #a78bfa; }
+.dark-mode .bm-logo .bm-ink { fill: #fafafa; }
+.dark-mode .bm-logo .bm-mut { fill: #a1a1aa; }
+
+/* Brand accents that base.css hard-codes in indigo */
+.sidebar-toggle { background: var(--sidebar-active); }
+.sidebar-toggle:hover { background: var(--sidebar-active); filter: brightness(1.1); }
+.nav-link.active { box-shadow: 0 0 18px rgb(124 58 237 / 0.35); }
+.nav-submenu-link.active { background: rgb(167 139 250 / 0.18); color: #c4b5fd; }
+::selection { background: rgb(167 139 250 / 0.35); }
+a { color: var(--primary-color); }
 :root {
   --hb-radius: 6px;          /* rounded-md */
   --hb-radius-lg: 8px;       /* rounded-lg */
@@ -44,7 +109,7 @@ export const appUiCss = `/* ===== bimooshortlinks UI (shadcn-style components) =
 }
 .btn:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--hb-ring); }
 .btn:disabled { opacity: 0.5; pointer-events: none; }
-.btn-primary { background: var(--primary-color); color: #fff; }
+.btn-primary { background: var(--primary-color); color: var(--primary-foreground); }
 .btn-primary:hover { background: var(--primary-color); opacity: 0.9; transform: none; box-shadow: var(--hb-shadow-sm); }
 /* secondary -> shadcn "outline" (as in Import/Export, Manage Tags) */
 .btn-secondary { background: var(--card-bg); color: var(--text-color); border-color: var(--border-color); }
@@ -139,7 +204,7 @@ select.search-input, select.filter-select, .per-page-select, .domain-selector, .
   background: var(--card-bg); box-shadow: var(--hb-shadow-sm); font-size: 0.875rem;
 }
 .pagination-btn:hover:not(:disabled) { background: var(--hover-bg); border-color: var(--border-color); }
-.pagination-btn.active { background: var(--primary-color); border-color: var(--primary-color); color: #fff; }
+.pagination-btn.active { background: var(--primary-color); border-color: var(--primary-color); color: var(--primary-foreground); }
 
 /* ---------- Badge (rounded-md, text-xs, font-medium) ---------- */
 .status-badge, .badge, .hb-badge {
@@ -195,11 +260,8 @@ select.search-input, select.filter-select, .per-page-select, .domain-selector, .
 
 /* ---------- Compact header (56px) ---------- */
 .navbar { height: 56px; align-items: center; padding: 0 1.5rem; box-shadow: none; }
-/* The logo image has wide transparent margins: keep it large and crop the
-   margins with the 56px-high link box instead of shrinking the artwork. */
 .nav-brand { align-self: center; height: 56px; }
-.nav-brand a { height: 56px; overflow: hidden; align-items: center; }
-.nav-brand img { height: 100px !important; width: auto; flex-shrink: 0; }
+.nav-brand a { height: 56px; display: flex; align-items: center; }
 .nav-items { gap: 0.5rem; }
 .container { height: calc(100vh - 56px); }
 #theme-toggle { width: 36px; padding: 0; }

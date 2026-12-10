@@ -12,6 +12,7 @@
     "dev": "wrangler dev",
     "deploy": "npm run db:migrate && wrangler deploy",
     "deploy:only": "wrangler deploy",
+    "brand:build": "node scripts/build-brand.mjs",
     "config:render": "node scripts/render-wrangler.mjs",
     "config:check": "node scripts/render-wrangler.mjs --check",
     "ci:build": "node scripts/render-wrangler.mjs && vitest run",

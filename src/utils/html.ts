@@ -39,6 +39,9 @@ export function html(strings: TemplateStringsArray, ...values: unknown[]): strin
             // If value is an array, join it (recursively safe if items are strings)
             if (Array.isArray(value)) {
                 result += value.join('');
+            } else if (value instanceof SafeHtml) {
+                // raw() content is trusted: insert it without escaping.
+                result += value.toString();
             } else {
                 result += escapeHtml(value);
             }

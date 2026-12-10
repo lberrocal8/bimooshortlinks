@@ -12,4 +12,4 @@ export const ASSET_VERSION = 'v5';
 
 // bimooshortlinks customization assets (app-ui.css, row-actions.js).
 // Bump when those files change: they are served with a 1-year immutable cache.
-export const HB_ASSET_VERSION = 'hb4';
+export const HB_ASSET_VERSION = 'hb5';

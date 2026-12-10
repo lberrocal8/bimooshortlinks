@@ -6,38 +6,39 @@
  */
 
 import { html, raw } from '../utils/html';
-import { LOGO_DATA_URI } from '../utils/logo';
+import { BRAND_NAME, FAVICON_LINKS, LOGO_LIGHT_DATA_URI } from '../utils/brand';
 
 export const loginHtml = (csrfToken: string, nonce: string) => html`<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - OpenShort.link</title>
+  <title>Login - ${BRAND_NAME}</title>
+  ${raw(FAVICON_LINKS)}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #fafafa; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
     .login-container { background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); width: 100%; max-width: 420px; }
-    h1 { margin-bottom: 1.5rem; text-align: center; color: #334155; font-weight: 600; }
+    h1 { margin-bottom: 1.5rem; text-align: center; color: #27272a; font-weight: 600; }
     .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #334155; font-size: 0.875rem; }
-    .form-group input { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; background: #f1f5f9; color: #334155; transition: all 0.2s; }
-    .form-group input:focus { outline: none; border-color: #6366f1; background: white; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
-    .btn { width: 100%; padding: 0.75rem; background: #6366f1; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; margin-top: 1rem; font-weight: 500; transition: all 0.2s; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
-    .btn:hover { background: #4f46e5; transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #27272a; font-size: 0.875rem; }
+    .form-group input { width: 100%; padding: 0.75rem; border: 1px solid #d4d4d8; border-radius: 8px; font-size: 1rem; background: #f4f4f5; color: #27272a; transition: all 0.2s; }
+    .form-group input:focus { outline: none; border-color: #6d28d9; background: white; box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12); }
+    .btn { width: 100%; padding: 0.75rem; background: #6d28d9; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; margin-top: 1rem; font-weight: 500; transition: all 0.2s; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .btn:hover { background: #5b21b6; transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .error { color: #f43f5e; margin-top: 0.5rem; font-size: 0.875rem; background: #ffe4e6; padding: 0.75rem; border-radius: 8px; }
     .register-link { text-align: center; margin-top: 1.5rem; }
-    .register-link a { color: #6366f1; text-decoration: none; font-weight: 500; }
-    .register-link a:hover { color: #4f46e5; }
+    .register-link a { color: #6d28d9; text-decoration: none; font-weight: 500; }
+    .register-link a:hover { color: #5b21b6; }
   </style>
 </head>
 <body>
   <div class="login-container">
-    <h1><a href="https://openshort.link/" target="_blank" rel="noopener" style="text-decoration: none; color: inherit; display: flex; align-items: center; justify-content: center; gap: 0.5rem;"><img src="${raw(LOGO_DATA_URI)}" alt="OpenShort.link" style="height: 160px; width: auto;" /></a></h1>
+    <h1 class="brand-logo"><img src="${raw(LOGO_LIGHT_DATA_URI)}" alt="${BRAND_NAME}" style="height: 52px; width: auto; display: block; margin: 0 auto;" /></h1>
     <form id="login-form">
       <input type="hidden" id="csrf-token" name="_csrf" value="${csrfToken}">
       <div class="form-group">
@@ -199,19 +200,20 @@ export const setupErrorHtml = html`<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Setup - OpenShort.link</title>
+  <title>Setup - ${BRAND_NAME}</title>
+  ${raw(FAVICON_LINKS)}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #fafafa; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
     .error-container { background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); width: 100%; max-width: 500px; text-align: center; }
     h1 { margin-bottom: 1rem; color: #f43f5e; font-weight: 600; }
-    p { color: #64748b; margin-bottom: 1rem; line-height: 1.6; }
-    code { background: #f1f5f9; padding: 0.375rem 0.625rem; border-radius: 6px; font-family: 'Courier New', monospace; color: #334155; }
-    a { color: #6366f1; text-decoration: none; font-weight: 500; }
-    a:hover { color: #4f46e5; }
+    p { color: #71717a; margin-bottom: 1rem; line-height: 1.6; }
+    code { background: #f4f4f5; padding: 0.375rem 0.625rem; border-radius: 6px; font-family: 'Courier New', monospace; color: #27272a; }
+    a { color: #6d28d9; text-decoration: none; font-weight: 500; }
+    a:hover { color: #5b21b6; }
   </style>
 </head>
 <body>
@@ -229,31 +231,33 @@ export const setupHtml = (csrfToken: string, nonce: string) => html`<!DOCTYPE ht
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Setup First User - OpenShort.link</title>
+  <title>Setup First User - ${BRAND_NAME}</title>
+  ${raw(FAVICON_LINKS)}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif; background: #fafafa; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
     .setup-container { background: white; padding: 2.5rem; border-radius: 16px; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); width: 100%; max-width: 420px; }
-    h1 { margin-bottom: 1.5rem; text-align: center; color: #334155; font-weight: 600; }
+    h1 { margin-bottom: 1.5rem; text-align: center; color: #27272a; font-weight: 600; }
     .info-box { background: #dbeafe; border: 1px solid #93c5fd; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-size: 0.875rem; color: #1e40af; line-height: 1.5; }
     .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #334155; font-size: 0.875rem; }
-    .form-group input { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; background: #f1f5f9; color: #334155; transition: all 0.2s; }
-    .form-group input:focus { outline: none; border-color: #6366f1; background: white; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
-    .btn { width: 100%; padding: 0.75rem; background: #6366f1; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; margin-top: 1rem; font-weight: 500; transition: all 0.2s; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
-    .btn:hover { background: #4f46e5; transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; color: #27272a; font-size: 0.875rem; }
+    .form-group input { width: 100%; padding: 0.75rem; border: 1px solid #d4d4d8; border-radius: 8px; font-size: 1rem; background: #f4f4f5; color: #27272a; transition: all 0.2s; }
+    .form-group input:focus { outline: none; border-color: #6d28d9; background: white; box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.12); }
+    .btn { width: 100%; padding: 0.75rem; background: #6d28d9; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; margin-top: 1rem; font-weight: 500; transition: all 0.2s; box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .btn:hover { background: #5b21b6; transform: translateY(-1px); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1); }
     .error { color: #f43f5e; margin-top: 0.5rem; font-size: 0.875rem; background: #ffe4e6; padding: 0.75rem; border-radius: 8px; }
-    small { color: #64748b; font-size: 0.875rem; }
-    a { color: #6366f1; text-decoration: none; font-weight: 500; }
-    a:hover { color: #4f46e5; }
+    small { color: #71717a; font-size: 0.875rem; }
+    a { color: #6d28d9; text-decoration: none; font-weight: 500; }
+    a:hover { color: #5b21b6; }
   </style>
 </head>
 <body>
   <div class="setup-container">
-    <h1>🔗 Setup First User</h1>
+    <img src="${raw(LOGO_LIGHT_DATA_URI)}" alt="${BRAND_NAME}" style="height: 44px; width: auto; display: block; margin: 0 auto 1.25rem;" />
+    <h1>Setup First User</h1>
     <div class="info-box">
       <strong>⚠️ Security Notice:</strong> This is a one-time setup. You need your SETUP_TOKEN to create the first user account.
     </div>

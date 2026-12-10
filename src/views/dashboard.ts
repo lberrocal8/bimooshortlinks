@@ -8,7 +8,7 @@
 import { html } from '../utils/html';
 import { ASSET_VERSION, HB_ASSET_VERSION } from '../utils/constants';
 import { HB_ICONS } from './dashboard/utils/row-actions';
-import { LOGO_DATA_URI } from '../utils/logo';
+import { BRAND_NAME, BRAND_REPO_URL, FAVICON_LINKS, LOGO_SVG_INLINE, UPSTREAM_NAME, UPSTREAM_URL } from '../utils/brand';
 import { PIXEL_RULES_CLIENT } from '../utils/pixelIds';
 
 export function dashboardHtml(csrfToken: string, nonce: string): string {
@@ -18,7 +18,8 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
   <meta charset="UTF-8">
   <meta name="csrf-token" content="${csrfToken}">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OpenShort.link - Dashboard</title>
+  <title>${BRAND_NAME} - Dashboard</title>
+  ${FAVICON_LINKS}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -36,7 +37,7 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
 <body>
   <div id="app">
     <nav class="navbar">
-      <div class="nav-brand"><a href="https://openshort.link/" target="_blank" rel="noopener" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0; line-height: 0;"><img src="${LOGO_DATA_URI}" alt="OpenShort.link" style="height: 120px; width: auto; display: block; margin: 0; padding: 0; vertical-align: top;" /></a></div>
+      <div class="nav-brand"><a href="/dashboard" aria-label="${BRAND_NAME}">${LOGO_SVG_INLINE}</a></div>
       <div class="nav-items">
         <select id="domain-selector" class="domain-selector">
           <option value="">Select Domain</option>
@@ -797,27 +798,28 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
           </div>
           <div class="settings-content" style="max-width: 800px;">
             <div style="margin-bottom: 2rem;">
-               <h2>About <a href="https://openshort.link" target="_blank" style="text-decoration: none; color: inherit;">OpenShort.link</a></h2>
-               <p style="margin-top: 0.5rem; line-height: 1.6;"><a href="https://openshort.link" target="_blank" style="text-decoration: none; color: var(--primary-color); font-weight: 500;">OpenShort.link</a> is an all-in-one, open-source link management platform built on Cloudflare Workers, offering high-performance redirects, comprehensive analytics, and multi domain.</p>
+               <h2>About ${BRAND_NAME}</h2>
+               <p style="margin-top: 0.5rem; line-height: 1.6;">${BRAND_NAME} is a self-hosted link shortener on Cloudflare Workers, with fast redirects, analytics and multiple domains. It is a modified version of <a href="${UPSTREAM_URL}" target="_blank" rel="noopener" style="font-weight: 500;">${UPSTREAM_NAME}</a>.</p>
+               <p style="margin-top: 0.5rem; line-height: 1.6;">Source code of this version: <a href="${BRAND_REPO_URL}" target="_blank" rel="noopener" style="font-weight: 500;">${BRAND_REPO_URL.replace('https://', '')}</a></p>
 
             </div>
             <div style="margin-bottom: 2rem;">
                <h2>Resources</h2>
                <ul style="list-style-type: none; padding: 0; margin-top: 0.5rem;">
-                 <li style="margin-bottom: 0.75rem;"><a href="https://openshort.link/docs" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem;">📚 Documentation</a></li>
-                 <li style="margin-bottom: 0.75rem;"><a href="https://openshort.link/roadmap" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem;">🗺️ Roadmap</a></li>
-                 <li style="margin-bottom: 0.75rem;"><a href="https://github.com/idhamsy/openshortlink/issues" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem;">🐛 Report a bug</a></li>
-                  <li style="margin-bottom: 0.75rem;"><a href="https://openshort.link/updates" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem;">🆕 Update to latest version</a></li>
+                 <li style="margin-bottom: 0.75rem;"><a href="https://openshort.link/docs" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem;">📚 ${UPSTREAM_NAME} documentation</a></li>
+                 <li style="margin-bottom: 0.75rem;"><a href="https://openshort.link/roadmap" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem;">🗺️ ${UPSTREAM_NAME} roadmap</a></li>
+                 <li style="margin-bottom: 0.75rem;"><a href="${BRAND_REPO_URL}/issues" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem;">🐛 Report a bug</a></li>
+                  <li style="margin-bottom: 0.75rem;"><a href="https://openshort.link/updates" target="_blank" style="text-decoration: none; color: var(--primary-color); display: flex; align-items: center; gap: 0.5rem; font-size: 1.05rem;">🆕 ${UPSTREAM_NAME} updates</a></li>
                 </ul>
             </div>
 
             <div style="margin-bottom: 2rem; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);">
                <div style="display: flex; align-items: center; gap: 0.75rem;">
                  <span style="font-size: 1.5rem;">🚀</span>
-                 <h3 style="margin: 0; font-size: 1.25rem;">Support OpenShort.link</h3>
+                 <h3 style="margin: 0; font-size: 1.25rem;">Built on ${UPSTREAM_NAME}</h3>
                </div>
                <p style="margin: 0; line-height: 1.6; color: var(--text-color); font-size: 1rem;">
-                 Your support keeps OpenShort.link alive! This project is open-source and free to use. If you find it valuable, please consider giving us a star on GitHub or making a small donation. Your support directly helps us maintain infrastructure and develop new features for the community.
+                 ${BRAND_NAME} is built on ${UPSTREAM_NAME}, an open-source project that is free to use. If you find it valuable, consider supporting the original project with a star on GitHub or a small donation.
                </p>
                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
                  <a href="https://github.com/idhamsy/openshortlink" target="_blank" class="btn btn-secondary" style="display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--border-color);">
@@ -834,8 +836,8 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
                <h2>License</h2>
                <div style="padding: 1rem; background: var(--hover-bg); border-radius: 8px; border: 1px solid var(--border-color);">
                   <p style="margin-bottom: 0.5rem; font-weight: 600;">GNU Affero General Public License Version 3 (AGPL-3.0)</p>
-                  <p style="margin-bottom: 0.5rem; color: var(--secondary-color); font-size: 0.9rem;">Copyright (c) 2025 OpenShort.link Contributors.</p>
-                  <p style="font-size: 0.95rem; line-height: 1.5; color: var(--text-color);">The source code for OpenShort.link is available under the AGPL-3.0 license. This license guarantees your freedom to share and change all versions of a program, and requires that any network-deployed modifications must also be open-source.</p>
+                  <p style="margin-bottom: 0.5rem; color: var(--secondary-color); font-size: 0.9rem;">Copyright (c) 2025 OpenShort.link Contributors. Modifications (c) 2026 ${BRAND_NAME} contributors.</p>
+                  <p style="font-size: 0.95rem; line-height: 1.5; color: var(--text-color);">The source code of ${BRAND_NAME} (<a href="${BRAND_REPO_URL}" target="_blank" rel="noopener">${BRAND_REPO_URL.replace('https://', '')}</a>) and of ${UPSTREAM_NAME} is available under the AGPL-3.0 license. This license guarantees your freedom to share and change all versions of a program, and requires that any network-deployed modifications must also be open-source.</p>
                </div>
             </div>
           </div>
@@ -5536,7 +5538,7 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
             {
               label: 'Clicks',
               data: clicksData,
-              borderColor: '#4f46e5',
+              borderColor: '#7c3aed',
               backgroundColor: 'rgba(79, 70, 229, 0.1)',
               tension: 0.4,
               fill: true
@@ -5590,7 +5592,7 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
           labels: labels,
           datasets: [{
             data: values,
-            backgroundColor: ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6']
+            backgroundColor: ['#7c3aed', '#10b981', '#f59e0b', '#ef4444', '#ec4899']
           }]
         },
         options: {
@@ -5629,7 +5631,7 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
           labels: labels,
           datasets: [{
             data: values,
-            backgroundColor: ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4']
+            backgroundColor: ['#7c3aed', '#10b981', '#f59e0b', '#ef4444', '#ec4899', '#06b6d4']
           }]
         },
         options: {
@@ -11563,7 +11565,7 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
     function generateLlmTxt() {
       const baseUrl = window.location.origin + API_BASE;
       
-      let doc = '# OpenShort.link API Documentation\\n\\n';
+      let doc = '# bimoo links API Documentation\\n\\n';
       doc += '## Overview\\n\\n';
       doc += 'This API provides comprehensive link management functionality including link shortening, domain management, tags, categories, analytics, and API key management.\\n\\n';
       doc += '## Base Information\\n\\n';
@@ -11748,7 +11750,7 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
       const openapi = {
         openapi: '3.0.3',
         info: {
-          title: 'OpenShort.link API',
+          title: 'bimoo links API',
           description: 'API for managing shortened links, domains, tags, categories, analytics, and API keys.',
           version: '1.0.0',
           contact: {
@@ -14484,7 +14486,7 @@ function renderLinkAnalyticsChart(data, canvasId, breakdown = 'day') {
         {
           label: 'Clicks',
           data: clicksData,
-          borderColor: '#4f46e5',
+          borderColor: '#7c3aed',
           backgroundColor: 'rgba(79, 70, 229, 0.1)',
           tension: 0.4,
           fill: true
@@ -14616,7 +14618,7 @@ function renderLinkAnalyticsDevices(container, data) {
     // Create pie chart
     const labels = deviceTypes.map(function(item) { return item.device_type || 'Unknown'; });
     const dataValues = deviceTypes.map(function(item) { return item.clicks; });
-    const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+    const colors = ['#7c3aed', '#10b981', '#f59e0b', '#ef4444', '#ec4899'];
     
     // DEBUG: console.log('[RENDER DEVICES] Chart data:', { labels: labels, values: dataValues });
     
@@ -14763,7 +14765,7 @@ function renderLinkAnalyticsOS(container, data) {
     // Create pie chart
     const labels = osData.map(function(item) { return item.os || 'Unknown'; });
     const dataValues = osData.map(function(item) { return item.clicks; });
-    const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316'];
+    const colors = ['#7c3aed', '#10b981', '#f59e0b', '#ef4444', '#0ea5e9', '#ec4899', '#14b8a6', '#f97316'];
     
     new Chart(canvas, {
       type: 'pie',
@@ -14819,7 +14821,7 @@ function renderDeviceDonut(data, canvasId) {
       labels: labels,
       datasets: [{
         data: values,
-        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'],
+        backgroundColor: ['#7c3aed', '#10b981', '#f59e0b', '#ef4444', '#ec4899'],
         borderWidth: 0
       }]
     },
@@ -14849,7 +14851,7 @@ function renderOSDonut(data, canvasId) {
       labels: labels,
       datasets: [{
         data: values,
-        backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'],
+        backgroundColor: ['#7c3aed', '#10b981', '#f59e0b', '#ef4444', '#ec4899'],
         borderWidth: 0
       }]
     },

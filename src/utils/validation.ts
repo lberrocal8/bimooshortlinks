@@ -38,6 +38,9 @@ const RESERVED_SLUGS = new Set([
   'register',
   'verify',
   'favicon.ico',
+  'favicon.svg',
+  'apple-touch-icon.png',
+  'apple-touch-icon-precomposed.png',
   'robots.txt',
   'sitemap.xml'
 ]);
