@@ -183,7 +183,6 @@ select.search-input, select.filter-select, .per-page-select, .domain-selector, .
 }
 .hb-menu[hidden] { display: none; }
 @keyframes hb-menu-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
-.hb-menu-label { padding: 0.375rem 0.5rem; font-size: 0.875rem; font-weight: 600; }
 .hb-menu-item {
   display: flex; align-items: center; gap: 0.5rem; width: 100%;
   padding: 0.375rem 0.5rem; border: none; border-radius: 4px; background: transparent;
@@ -193,4 +192,29 @@ select.search-input, select.filter-select, .per-page-select, .domain-selector, .
 .hb-menu-item:hover, .hb-menu-item:focus-visible, .hb-menu-item:focus { background: var(--hover-bg); }
 .hb-menu-item-destructive, .hb-menu-item-destructive .hb-icon { color: var(--error-color); }
 .hb-menu-separator { height: 1px; margin: 0.25rem -0.25rem; background: var(--border-color); }
+
+/* ---------- Compact header (56px) ---------- */
+.navbar { height: 56px; align-items: center; padding: 0 1.5rem; box-shadow: none; }
+/* The logo image has wide transparent margins: keep it large and crop the
+   margins with the 56px-high link box instead of shrinking the artwork. */
+.nav-brand { align-self: center; height: 56px; }
+.nav-brand a { height: 56px; overflow: hidden; align-items: center; }
+.nav-brand img { height: 100px !important; width: auto; flex-shrink: 0; }
+.nav-items { gap: 0.5rem; }
+.container { height: calc(100vh - 56px); }
+#theme-toggle { width: 36px; padding: 0; }
+
+/* ---------- Page heading: title + description + actions ---------- */
+.main-content { padding-top: 1.5rem; }
+.hb-page-heading {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+}
+.hb-page-heading-text { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.hb-page-heading h1 { margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }
+.hb-page-description { margin: 0; font-size: 0.9375rem; color: var(--secondary-color); }
+.hb-page-actions { display: flex; align-items: center; gap: 0.5rem; }
+.hb-page-actions .hb-row-menu > .btn .hb-icon { width: 14px; height: 14px; opacity: 0.7; }
+.hb-page-actions .hb-row-menu > .btn[aria-expanded="true"] { background: var(--hover-bg); }
+.hb-menu-label { color: var(--secondary-color); font-size: 0.75rem; font-weight: 600; padding: 0.375rem 0.5rem 0.25rem; }
 `;

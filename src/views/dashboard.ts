@@ -7,6 +7,7 @@
 
 import { html } from '../utils/html';
 import { ASSET_VERSION, HB_ASSET_VERSION } from '../utils/constants';
+import { HB_ICONS } from './dashboard/utils/row-actions';
 import { LOGO_DATA_URI } from '../utils/logo';
 import { PIXEL_RULES_CLIENT } from '../utils/pixelIds';
 
@@ -93,17 +94,31 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
       </aside>
       <main class="main-content">
         <div id="dashboard-page" class="page active">
-          <h1>Dashboard</h1>
-
-          <div style="margin-top: 2rem;">
-            <div class="page-header">
-              <h2>Link Management</h2>
-              <div style="display: flex; gap: 0.5rem;">
-                <button id="import-links-btn" class="btn btn-secondary">Import CSV</button>
-                <button id="export-links-btn" class="btn btn-secondary">Export CSV</button>
-                <button id="create-link-btn" class="btn btn-primary">Create Link</button>
-              </div>
+          <div class="hb-page-heading">
+            <div class="hb-page-heading-text">
+              <h1>Dashboard</h1>
+              <p class="hb-page-description">Link Management</p>
             </div>
+            <div class="hb-page-actions">
+              <div class="hb-row-menu">
+                <button type="button" class="btn btn-secondary" data-row-menu-trigger aria-haspopup="menu" aria-expanded="false">
+                  Actions ${HB_ICONS.chevronDown}
+                </button>
+                <div class="hb-menu" role="menu" data-row-menu hidden>
+                  <div class="hb-menu-label">Data</div>
+                  <button type="button" role="menuitem" class="hb-menu-item" id="import-links-btn">${HB_ICONS.upload}Import CSV</button>
+                  <button type="button" role="menuitem" class="hb-menu-item" id="export-links-btn">${HB_ICONS.download}Export CSV</button>
+                  <div class="hb-menu-separator" role="separator"></div>
+                  <div class="hb-menu-label">Organize</div>
+                  <button type="button" role="menuitem" class="hb-menu-item" id="manage-tags-btn">${HB_ICONS.tag}Manage Tags</button>
+                  <button type="button" role="menuitem" class="hb-menu-item" id="manage-categories-btn">${HB_ICONS.folder}Manage Categories</button>
+                </div>
+              </div>
+              <button id="create-link-btn" class="btn btn-primary">Create Link</button>
+            </div>
+          </div>
+
+          <div>
             <div class="filters">
               <input type="text" id="search-input" placeholder="Search links..." class="search-input">
               <div class="searchable-dropdown" style="position: relative;">
@@ -120,8 +135,6 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
                 </div>
                 <input type="hidden" id="category-filter" value="">
               </div>
-              <button id="manage-tags-btn" class="btn btn-secondary" style="white-space: nowrap;">Manage Tags</button>
-              <button id="manage-categories-btn" class="btn btn-secondary" style="white-space: nowrap;">Manage Categories</button>
             </div>
             <div class="pagination-controls-top">
               <div class="per-page-selector">
