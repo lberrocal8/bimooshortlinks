@@ -268,6 +268,9 @@ select.search-input, select.filter-select, .per-page-select, .domain-selector, .
 
 /* ---------- Page heading: title + description + actions ---------- */
 .main-content { padding-top: 1.5rem; }
+/* Flex item default min-width:auto let wide tables push the page past the
+   viewport (page-level horizontal scrollbar with the sidebar open). */
+.main-content { min-width: 0; overflow-x: hidden; }
 .hb-page-heading {
   display: flex; align-items: flex-end; justify-content: space-between;
   gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem;
@@ -285,4 +288,44 @@ select.search-input, select.filter-select, .per-page-select, .domain-selector, .
 .hb-page-actions .hb-row-menu > .btn .hb-icon { width: 14px; height: 14px; opacity: 0.7; }
 .hb-page-actions .hb-row-menu > .btn[aria-expanded="true"] { background: var(--hover-bg); }
 .hb-menu-label { color: var(--secondary-color); font-size: 0.75rem; font-weight: 600; padding: 0.375rem 0.5rem 0.25rem; }
+
+/* ---------- Table cells (like hibeauty-admin's <Cell>: max width + truncate) ----------
+   table-cells.js marks cells: data-hb-cell="link" (… + copy button) or "text"
+   (… + tooltip with the full content when it is cut). Cells with controls
+   (buttons, inputs, menus) keep their natural width. */
+table:not(.api-doc-table) td {
+  max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+table:not(.api-doc-table) td:has(button, input, select, textarea, .hb-row-menu, canvas) {
+  max-width: none; overflow: visible;
+}
+table:not(.api-doc-table) td[data-hb-cell="link"]:has(.hb-cell-copy) { overflow: hidden; }
+td[data-hb-cell="text"]:focus-visible { outline: 1px solid var(--hb-ring); outline-offset: -1px; }
+.hb-cell { display: flex; align-items: center; gap: 0.25rem; min-width: 0; max-width: 100%; }
+.hb-cell-text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.hb-cell-text { display: block; }
+.hb-cell-copy { flex-shrink: 0; }
+table:not(.api-doc-table) td .status-badge,
+table:not(.api-doc-table) td .hb-badge,
+table:not(.api-doc-table) td .badge {
+  display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+}
+
+/* Links table: fixed column widths (column resizing disabled) */
+#links-table { table-layout: fixed; }
+#links-table td { max-width: none; }
+#links-table th.resizable-column { min-width: 0 !important; }
+:root, .dark-mode { --col-short-url-width: 200px !important; --col-destination-width: 210px !important; --col-status-destination-width: 320px !important; }
+.data-table th .resize-handle { display: none !important; }
+
+/* Tooltip (like hibeauty-admin's TooltipContent) */
+.hb-tooltip {
+  position: fixed; z-index: 1200; max-width: 24rem; padding: 0.375rem 0.75rem;
+  border-radius: var(--hb-radius); background: #18181b; color: #fafafa;
+  font-size: 0.75rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere;
+  box-shadow: var(--hb-shadow-md); pointer-events: none;
+  animation: hb-menu-in 0.12s ease-out;
+}
+.hb-tooltip[hidden] { display: none; }
+.dark-mode .hb-tooltip { background: #fafafa; color: #18181b; }
 `;

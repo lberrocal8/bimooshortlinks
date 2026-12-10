@@ -33,6 +33,7 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
   <script src="/dashboard/static/utils/toast.js?v=${ASSET_VERSION}"></script>
   <script src="/dashboard/static/utils/pagination.js?v=${ASSET_VERSION}"></script>
   <script src="/dashboard/static/utils/row-actions.js?v=${HB_ASSET_VERSION}"></script>
+  <script src="/dashboard/static/utils/table-cells.js?v=${HB_ASSET_VERSION}"></script>
 </head>
 <body>
   <div id="app">
@@ -157,8 +158,8 @@ export function dashboardHtml(csrfToken: string, nonce: string): string {
                     <th class="resizable-column" data-column="shortUrl" style="width: var(--col-short-url-width, 300px); position: relative; min-width: 150px; max-width: 600px;">Short URL<div class="resize-handle" data-column="shortUrl"></div></th>
                     <th class="resizable-column" data-column="destination" style="width: var(--col-destination-width, 400px); position: relative; min-width: 200px; max-width: 800px;">Destination<div class="resize-handle" data-column="destination"></div></th>
                     <th style="width: 64px;">Clicks</th>
-                    <th style="width: 100px;">Status</th>
-                    <th style="width: 130px;">Category</th>
+                    <th style="width: 90px;">Status</th>
+                    <th style="width: 140px;">Category</th>
                     <th style="width: 100px;">Created</th>
                     <th style="width: 56px;"><span class="hb-sr-only">Actions</span></th>
                   </tr>

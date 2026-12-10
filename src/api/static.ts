@@ -14,6 +14,7 @@ import { toastJs } from '../views/dashboard/utils/toast';
 import { paginationJs } from '../views/dashboard/utils/pagination';
 import { appUiCss } from '../views/dashboard/styles/app-ui';
 import { rowActionsJs } from '../views/dashboard/utils/row-actions';
+import { tableCellsJs } from '../views/dashboard/utils/table-cells';
 
 const app = new Hono();
 
@@ -66,6 +67,12 @@ app.get('/utils/row-actions.js', (c) => {
     c.header('Content-Type', 'application/javascript');
     c.header('Cache-Control', 'public, max-age=31536000, immutable');
     return c.body(rowActionsJs);
+});
+
+app.get('/utils/table-cells.js', (c) => {
+    c.header('Content-Type', 'application/javascript');
+    c.header('Cache-Control', 'public, max-age=31536000, immutable');
+    return c.body(tableCellsJs);
 });
 
 export const staticRouter = app;
